@@ -17,7 +17,7 @@ public class StartButtonActionListener implements ActionListener {
             startWindow = StartWindow.getStartWindow();
             if(startWindow.getCommandArea() != null){
                 commandArea = startWindow.getCommandArea();
-                commandArea.append(Main.getLogContent().toString());
+                commandArea.append("test");
             }
         }
     }
