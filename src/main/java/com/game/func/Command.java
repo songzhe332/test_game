@@ -8,6 +8,7 @@ import com.game.entity.func.Direction;
 import com.game.entity.func.Move;
 import com.game.entity.object.GameObject;
 import com.game.entity.object.bomb.Bomb;
+import com.game.item.CommandRunner;
 import com.game.item.Item;
 import com.game.item.equipment.Equipable;
 import com.game.server.GameRoll;
@@ -182,6 +183,17 @@ public class Command {
                     }
                 }
             }
+            case "run" -> {
+                String itemId = args.get(0);
+                for(Item item : GameRoll.getItems()){
+                    if(item instanceof CommandRunner commandRunner && item.name.equals(itemId)){
+                        commandRunner.getItemEntity().execute((_) -> {
+                            LOGGER.info("啥也没发生");
+                            return null;
+                        });
+                    }
+                }
+            }
             case "test" -> {
                 String testId = args.get(0);
                 switch (testId) {
@@ -226,6 +238,7 @@ public class Command {
                             LOGGER.warn("{}未被添加至物品列表",itemName);
                         }
                     }
+                    case "get_command_runner" -> GameRoll.getItems().add(new CommandRunner("command_runner"));
                     default -> LOGGER.warn("未知测试项：{}",testId);
                 }
             }
