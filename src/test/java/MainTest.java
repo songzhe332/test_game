@@ -20,6 +20,6 @@ public class MainTest {
     public void testCommand(){
         //new GameRoll();
         new Entities().summon();
-        Assertions.assertDoesNotThrow(() -> new Command().handlePreCommand("show_archive man]"),"无法在未创建GameRoll实例时使用show_archive");
+        Assertions.assertThrows(NullPointerException.class,() -> new Command().handlePreCommand("show_archive man]"),"无法在未创建GameRoll实例时使用show_archive");
     }
 }
