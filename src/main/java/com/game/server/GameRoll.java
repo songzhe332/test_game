@@ -1,6 +1,5 @@
 package com.game.server;
 
-import com.game.Main;
 import com.game.achievement.Achievement;
 import com.game.archive.Archive;
 import com.game.client.Config;
@@ -19,15 +18,14 @@ import com.game.func.Command;
 import com.game.func.Fight;
 import com.game.item.Food;
 import com.game.item.Item;
+import com.game.item.divine.Divine;
+import com.game.item.entity.DivineEntity;
 import com.game.util.RandomUtil;
 import io.netty.channel.ChannelHandlerContext;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -232,6 +230,7 @@ public class GameRoll implements Runnable {
                                 }
                                 tickGravity();
                                 tickFluid();
+                                tickDivine();
                                 detectDeath();
                                 if (!alreadySetAutoFight) {
                                     System.out.println("是否要开启自动战斗？");
@@ -391,6 +390,15 @@ public class GameRoll implements Runnable {
                                         RandomUtil.getRandInt(0,2) == 0 ? Direction.Directions.RIGHT :
                                                 Direction.Directions.DOWN
                 );
+            }
+        }
+    }
+
+    public void tickDivine(){
+        for(Item item : getItems()){
+            if(item instanceof Divine divine){
+                DivineEntity itemEntity = (DivineEntity) divine.getItemEntity();
+                itemEntity.exertPower();
             }
         }
     }

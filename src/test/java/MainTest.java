@@ -1,6 +1,9 @@
 import com.game.archive.Archive;
 import com.game.entity.Entities;
 import com.game.func.Command;
+import com.game.item.divine.DeerBowlDamageMachine;
+import com.game.item.entity.DeerBowlDamageMachineEntity;
+import com.game.server.GameRoll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -21,5 +24,14 @@ public class MainTest {
         //new GameRoll();
         new Entities().summon();
         Assertions.assertThrows(NullPointerException.class,() -> new Command().handlePreCommand("show_archive man]"),"无法在未创建GameRoll实例时使用show_archive");
+    }
+
+    @Test
+    public void testDeerBowl(){
+        GameRoll gameRoll = new GameRoll();
+        GameRoll.getItems().add(new DeerBowlDamageMachine("deer_bowl_machine",new DeerBowlDamageMachineEntity("test")));
+        gameRoll.tickDivine();
+        gameRoll.tickDivine();
+        gameRoll.tickDivine();
     }
 }
