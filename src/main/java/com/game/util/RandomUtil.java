@@ -8,7 +8,7 @@ public class RandomUtil {
 
     //同上，但是返回值为整数
     public static int getRandInt(int lowest, int max) {
-        return (int) (Math.random() * (max - lowest));
+        return (int) (Math.random() * (max + 1 - lowest));
     }
 
     @Deprecated
