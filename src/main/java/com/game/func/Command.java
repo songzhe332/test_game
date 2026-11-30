@@ -10,9 +10,8 @@ import com.game.entity.object.GameObject;
 import com.game.entity.object.bomb.Bomb;
 import com.game.item.CommandRunner;
 import com.game.item.Item;
-import com.game.item.divine.DeerBowlDamageMachine;
+import com.game.item.divine.Divine;
 import com.game.item.entity.CommandRunnerEntity;
-import com.game.item.entity.DeerBowlDamageMachineEntity;
 import com.game.item.equipment.Equipable;
 import com.game.server.GameRoll;
 import org.slf4j.Logger;
@@ -197,7 +196,10 @@ public class Command {
                     }
                 }
             }
-            case "get_deer_bowl" -> GameRoll.getItems().add(new DeerBowlDamageMachine("deer_bowl_damage_machine",new DeerBowlDamageMachineEntity("deer_bowl_damage_machine")));
+            case "get_divine" -> {
+                String divineName = args.get(0);
+                GameRoll.getItems().add(Divine.get(Divine.DivineType.valueOf(divineName)));
+            }
             case "test" -> {
                 String testId = args.get(0);
                 switch (testId) {
