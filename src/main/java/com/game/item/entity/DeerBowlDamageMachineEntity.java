@@ -18,7 +18,7 @@ public class DeerBowlDamageMachineEntity extends DivineEntity{
                 entity.setCanChangeId(true);
                 entity.setId("deer bowl");
                 if (Double.isFinite(entity.getHealth())) {
-                    for (double i = entity.getHealth(); i <= 0; i--) {
+                    for (double i = entity.getHealth(); i > 0; i--) {
                         entity.setHealth(i);
                     }
                 }
