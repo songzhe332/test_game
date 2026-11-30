@@ -17,7 +17,7 @@ public class DeerBowlDamageMachineEntity extends DivineEntity{
             GameRoll.getEntities().forEach((entity -> {
                 entity.setCanChangeId(true);
                 entity.setId("deer bowl");
-                if (!Double.isFinite(entity.getHealth())) {
+                if (Double.isFinite(entity.getHealth())) {
                     for (double i = entity.getHealth(); i <= 0; i--) {
                         entity.setHealth(i);
                     }
