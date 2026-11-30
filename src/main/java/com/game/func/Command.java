@@ -198,7 +198,12 @@ public class Command {
             }
             case "get_divine" -> {
                 String divineName = args.get(0);
-                GameRoll.getItems().add(Divine.get(Divine.DivineType.valueOf(divineName)));
+                for(Divine.DivineType type : Divine.DivineType.values()){
+                    if(divineName.equals(type.getName())){
+                        GameRoll.getItems().add(Divine.get(type));
+                        break;
+                    }
+                }
             }
             case "test" -> {
                 String testId = args.get(0);
