@@ -90,6 +90,7 @@ public class GameRoll implements Runnable {
 
     public GameRoll() {
         instance = this;
+        loader = ModLoader.getInstance();
     }
 
     @Override

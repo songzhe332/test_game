@@ -8,6 +8,7 @@ import com.game.entity.Entity;
 import com.game.server.GameRoll;
 import com.game.user.User;
 import com.game.server.Server;
+import com.loader.ModLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,6 +18,7 @@ public class Main {
     private static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
 
     static {
+        ModLoader.getInstance().run("com.mod");
         //不再处理日志
         if(Config.TEST_MODE) {
             Entity test = new Cow(Double.NaN,"留的后门实体");
@@ -30,7 +32,6 @@ public class Main {
             try {
                 LOGGER.info("程序开始运行");
                 User user = new User();
-                user.useLoader();
                 Scanner clientOrServerChoose = Config.INPUT_SCANNER;
 
                 //当配置NEED_INPUT为true时用户需要输入祝战贺词(除此处和选择启动端，其他输入暂时不受影响)
