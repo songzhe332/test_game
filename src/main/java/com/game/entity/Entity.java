@@ -112,7 +112,7 @@ public abstract class Entity implements CanAttack {
     }
 
     public Item getLoot() {
-        String lootId = lootTable[RandomUtil.getRandInt(0, lootTable.length)];
+        String lootId = lootTable[RandomUtil.getRandInt(0, lootTable.length - 1)];
         return switch (lootId){
             case "apple" -> Food.create(Food.FoodType.APPLE,lootId);
             case "normal_chestplate" -> Item.create(Item.ItemType.ARMOR,lootId);
