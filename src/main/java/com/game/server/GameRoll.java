@@ -20,7 +20,9 @@ import com.game.item.Food;
 import com.game.item.Item;
 import com.game.item.divine.Divine;
 import com.game.item.entity.DivineEntity;
+import com.game.mod.Mod;
 import com.game.util.RandomUtil;
+import com.loader.ModLoader;
 import io.netty.channel.ChannelHandlerContext;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -50,6 +52,7 @@ public class GameRoll implements Runnable {
     private static Map<String,Achievement> achievements = new HashMap<>();
     private boolean isPlayerControl;
     private final Archive archive = new Archive();
+    private ModLoader loader;
 
     public static void addEntity(int index, Entity entity) {
         try {
@@ -78,6 +81,10 @@ public class GameRoll implements Runnable {
 
     public static void addItem(Item item) {
         ITEM_LIST.add(item);
+    }
+
+    public void setLoader(ModLoader loader) {
+        this.loader = loader;
     }
 
     public GameRoll() {
@@ -177,6 +184,10 @@ public class GameRoll implements Runnable {
     }
 
     public void fight() {
+        if(loader != null) {
+            //战斗前触发
+            loader.getLoadedMods().forEach(Mod::whenFightStart);
+        }
         Achievement firstFightAch = new Achievement("首战");
         Achievement monsterHunterAch = new Achievement("怪物猎人");
         Achievement getEquipAch = new Achievement("你爆装备啦！");

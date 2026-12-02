@@ -6,7 +6,7 @@
 
     <groupId>com.game</groupId>
     <artifactId>test_game</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -55,6 +55,12 @@
             <groupId>com.loader</groupId>
             <artifactId>mod-scanner</artifactId>
             <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.loader</groupId>
+            <artifactId>test_game_mod_loader</artifactId>
+            <version>1.0.0</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
     <build>
