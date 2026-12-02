@@ -1,6 +1,7 @@
 package com.game.user;
 
 import com.game.client.Config;
+import com.loader.ModLoader;
 
 import java.util.Scanner;
 
@@ -10,5 +11,9 @@ public class User {
         Scanner messageScanner = Config.INPUT_SCANNER;
         System.out.println("请输入战前贺词：");
         Config.FIGHT_WORD = messageScanner.nextLine();
+    }
+
+    public void useLoader(){
+        ModLoader.getInstance().run("com.mod");
     }
 }
