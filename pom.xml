@@ -6,7 +6,7 @@
 
     <groupId>com.game</groupId>
     <artifactId>test_game</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.1</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -33,7 +33,7 @@
         <dependency>
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
-            <version>RELEASE</version>
+            <version>26.1.0</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -49,6 +49,11 @@
         <dependency>
             <groupId>com.toolkit.util</groupId>
             <artifactId>toolkit</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.loader</groupId>
+            <artifactId>mod-scanner</artifactId>
             <version>1.0.0</version>
         </dependency>
     </dependencies>
