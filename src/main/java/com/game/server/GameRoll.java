@@ -20,7 +20,7 @@ import com.game.item.Food;
 import com.game.item.Item;
 import com.game.item.divine.Divine;
 import com.game.item.entity.DivineEntity;
-import com.game.mod.Mod;
+import com.game.mod.WhenFightStartEvent;
 import com.game.util.RandomUtil;
 import com.loader.ModLoader;
 import io.netty.channel.ChannelHandlerContext;
@@ -28,6 +28,7 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -186,7 +187,15 @@ public class GameRoll implements Runnable {
     public void fight() {
         if(loader != null) {
             //战斗前触发
-            loader.getLoadedMods().forEach(Mod::whenFightStart);
+            loader.getLoadedMods().forEach(mod -> {
+                for(Method method : mod.getClass().getMethods()){
+                    if(method.isAnnotationPresent(WhenFightStartEvent.class)){
+                        try {
+                            method.invoke(mod);
+                        } catch (Exception ignore){}
+                    }
+                }
+            });
         }
         Achievement firstFightAch = new Achievement("首战");
         Achievement monsterHunterAch = new Achievement("怪物猎人");

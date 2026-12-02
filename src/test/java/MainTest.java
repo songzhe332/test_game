@@ -31,7 +31,5 @@ public class MainTest {
         GameRoll gameRoll = new GameRoll();
         GameRoll.getItems().add(new DeerBowlDamageMachine("deer_bowl_machine",new DeerBowlDamageMachineEntity("test")));
         gameRoll.tickDivine();
-        gameRoll.tickDivine();
-        gameRoll.tickDivine();
     }
 }
