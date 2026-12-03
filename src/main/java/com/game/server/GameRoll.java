@@ -371,11 +371,13 @@ public class GameRoll implements Runnable {
             if(entity.isInPlace(Entities.inLava) || entity.isInPlace(Entities.sea)){continue;}
             if(!entity.isOnObject()){
                 if(entity.getMove() != null) {
-                    Move before = entity.getMove();
+                    float before = entity.getMove().getY();
                     Move move = entity.getMove();
                     move.setY(move.getY() - 0.5f);
-                    Move after = entity.getMove();
-                    entity.setHealth(entity.getHealth() - (Distance.calcYDistance(after.getY(),before.getY())));
+                    if(entity.isOnObject()) {
+                        float after = entity.getMove().getY();
+                        entity.setHealth(entity.getHealth() - (Distance.calcYDistance(after, before)));
+                    }
                 }
             }
         }
