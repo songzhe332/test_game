@@ -233,6 +233,7 @@ public class GameRoll implements Runnable {
                                 tickFluid();
                                 tickDivine();
                                 tickObject();
+                                tickFall();
                                 detectDeath();
                                 if (!alreadySetAutoFight) {
                                     System.out.println("是否要开启自动战斗？");
@@ -371,16 +372,28 @@ public class GameRoll implements Runnable {
             if(entity.isInPlace(Entities.inLava) || entity.isInPlace(Entities.sea)){continue;}
             if(!entity.isOnObject()){
                 if(entity.getMove() != null) {
-                    float before = entity.getMove().getY();
                     Move move = entity.getMove();
+                    entity.recordStartFallHeight(move.getY());
+                    entity.setCanRecord(false);
                     move.setY(move.getY() - 0.5f);
-                    if(entity.isOnObject()) {
-                        float after = entity.getMove().getY();
-                        double dist = Distance.calcYDistance(after, before);
-                        if(dist > 4) {
-                            entity.setHealth(entity.getHealth() - dist);
-                        }
-                    }
+                }
+            }
+            else {
+                entity.setCanRecord(true);
+            }
+        }
+    }
+
+    public void tickFall(){
+        for(Entity entity : getEntities()){
+            if(entity.isOnObject()) {
+                float after = entity.getMove().getY();
+                double dist = Distance.calcYDistance(after, entity.getFallHeight());
+                if(dist > 4) {
+                    entity.setHealth(entity.getHealth() - dist);
+                }
+                if(entity.isCanRecord()) {
+                    entity.recordStartFallHeight(0.0f);
                 }
             }
         }

@@ -44,6 +44,8 @@ public abstract class Entity implements CanAttack {
     private static final BabyGrower BABY_GROWER = new BabyGrower();
     private Place place;
     private int index;
+    private float fallHeight;
+    private boolean canRecord;
 
     public int getIndex() {
         return index;
@@ -249,6 +251,24 @@ public abstract class Entity implements CanAttack {
                 LOGGER.warn("目标{}已死亡", t);
             }
         });
+    }
+
+    public void recordStartFallHeight(float y){
+        if(canRecord) {
+            this.fallHeight = y;
+        }
+    }
+
+    public boolean isCanRecord() {
+        return canRecord;
+    }
+
+    public void setCanRecord(boolean canRecord) {
+        this.canRecord = canRecord;
+    }
+
+    public float getFallHeight() {
+        return fallHeight;
     }
 
     public static Entity summon(EntityType type, double health, String id) {
