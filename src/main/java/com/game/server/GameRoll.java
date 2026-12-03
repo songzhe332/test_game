@@ -231,6 +231,7 @@ public class GameRoll implements Runnable {
                                 tickGravity();
                                 tickFluid();
                                 tickDivine();
+                                tickObject();
                                 detectDeath();
                                 if (!alreadySetAutoFight) {
                                     System.out.println("是否要开启自动战斗？");
@@ -400,6 +401,12 @@ public class GameRoll implements Runnable {
                 DivineEntity itemEntity = (DivineEntity) divine.getItemEntity();
                 itemEntity.exertPower();
             }
+        }
+    }
+
+    public void tickObject(){
+        for(GameObject object : getObjects()){
+            object.objectTick();
         }
     }
 }

@@ -6,6 +6,7 @@ import com.game.entity.object.bomb.Bomb;
 import com.game.entity.object.fluid.Lava;
 import com.game.entity.object.fluid.Water;
 import com.game.entity.object.glass.Glass;
+import com.game.entity.object.windfield.WindField;
 import com.game.func.Crit;
 import com.game.server.GameRoll;
 
@@ -39,6 +40,7 @@ public class GameObject extends Entity {
             case "lava" -> new Lava();
             case "glass" -> new Glass();
             case "bomb" -> new Bomb();
+            case "wind_field" -> new WindField();
             default -> new GameObject(id);
         };
         gameObject.add();
@@ -73,4 +75,6 @@ public class GameObject extends Entity {
         }
         return entities;
     }
+
+    public void objectTick(){}
 }
