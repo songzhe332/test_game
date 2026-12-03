@@ -20,6 +20,7 @@ import com.game.item.Food;
 import com.game.item.Item;
 import com.game.item.divine.Divine;
 import com.game.item.entity.DivineEntity;
+import com.game.skill.Distance;
 import com.game.util.RandomUtil;
 import io.netty.channel.ChannelHandlerContext;
 import org.jetbrains.annotations.NotNull;
@@ -232,7 +233,6 @@ public class GameRoll implements Runnable {
                                 tickFluid();
                                 tickDivine();
                                 tickObject();
-                                tickFall();
                                 detectDeath();
                                 if (!alreadySetAutoFight) {
                                     System.out.println("是否要开启自动战斗？");
@@ -371,8 +371,11 @@ public class GameRoll implements Runnable {
             if(entity.isInPlace(Entities.inLava) || entity.isInPlace(Entities.sea)){continue;}
             if(!entity.isOnObject()){
                 if(entity.getMove() != null) {
+                    Move before = entity.getMove();
                     Move move = entity.getMove();
                     move.setY(move.getY() - 0.5f);
+                    Move after = entity.getMove();
+                    entity.setHealth(entity.getHealth() - (Distance.calcYDistance(after.getY(),before.getY())));
                 }
             }
         }
@@ -408,22 +411,6 @@ public class GameRoll implements Runnable {
     public void tickObject(){
         for(GameObject object : getObjects()){
             object.objectTick();
-        }
-    }
-
-    public void tickFall(){
-        for(Entity entity : getEntities()){
-            Move move = entity.getMove();
-            int damage = 1;
-            for(GameObject object : getObjects()) {
-                if((object.getMove().getX() != move.getX() && object.getMove().getZ() != move.getZ()) || object.getMove().getY() >= move.getY()){
-                    continue;
-                }
-                for (float y = move.getY();object.getMove().getY() != y;y --){
-                    damage *= 3;
-                }
-            }
-            entity.setHealth(entity.getHealth() - damage);
         }
     }
 }
