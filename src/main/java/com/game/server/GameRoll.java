@@ -369,16 +369,16 @@ public class GameRoll implements Runnable {
     public void tickGravity(){
         for(Entity entity : getEntities()){
             if(entity.isInPlace(Entities.inLava) || entity.isInPlace(Entities.sea)){continue;}
+            float before = entity.getMove().getY();
             if(!entity.isOnObject()){
                 if(entity.getMove() != null) {
-                    float before = entity.getMove().getY();
                     Move move = entity.getMove();
                     move.setY(move.getY() - 0.5f);
-                    if(entity.isOnObject()) {
-                        float after = entity.getMove().getY();
-                        entity.setHealth(entity.getHealth() - (Distance.calcYDistance(after, before)));
-                    }
                 }
+            }
+            else {
+                float after = entity.getMove().getY();
+                entity.setHealth(entity.getHealth() - (Distance.calcYDistance(after, before)));
             }
         }
     }
