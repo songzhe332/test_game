@@ -51,17 +51,6 @@
             <artifactId>toolkit</artifactId>
             <version>1.0.0</version>
         </dependency>
-        <dependency>
-            <groupId>com.loader</groupId>
-            <artifactId>mod-scanner</artifactId>
-            <version>1.0.0</version>
-        </dependency>
-        <dependency>
-            <groupId>com.loader</groupId>
-            <artifactId>test_game_mod_loader</artifactId>
-            <version>1.0.0</version>
-            <scope>provided</scope>
-        </dependency>
     </dependencies>
     <build>
         <plugins>

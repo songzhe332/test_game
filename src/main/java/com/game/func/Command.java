@@ -13,19 +13,14 @@ import com.game.item.Item;
 import com.game.item.divine.Divine;
 import com.game.item.entity.CommandRunnerEntity;
 import com.game.item.equipment.Equipable;
-import com.game.mod.CommandRegistry;
-import com.game.mod.ModBaseCommand;
 import com.game.server.GameRoll;
-import com.loader.ModLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.Scanner;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
 
 import static com.game.entity.func.BodyPart.FOOT;
@@ -146,31 +141,6 @@ public class Command {
             } else {
                 args.add(cmd);
             }
-        }
-
-        AtomicBoolean isModCommand = new AtomicBoolean(false);
-        String finalBaseCommand = baseCommand;
-        ModLoader.getInstance().getLoadedMods().forEach(mod -> {
-            for(Field field : mod.getClass().getDeclaredFields()){
-                if(field.isAnnotationPresent(ModBaseCommand.class) && field.getType() == String.class){
-                    try {
-                        field.setAccessible(true);
-                        String modBaseCommand = (String) field.get(mod);
-                        if(finalBaseCommand.equals(modBaseCommand)) {
-                            mod.registerCommand(modBaseCommand, args);
-                            CommandRegistry.commandMap.get(modBaseCommand).run();
-                            isModCommand.set(true);
-                            break;
-                        }
-                    } catch (IllegalAccessException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-        });
-
-        if(isModCommand.get()){
-            return;
         }
 
         switch (baseCommand) {
