@@ -376,7 +376,10 @@ public class GameRoll implements Runnable {
                     move.setY(move.getY() - 0.5f);
                     if(entity.isOnObject()) {
                         float after = entity.getMove().getY();
-                        entity.setHealth(entity.getHealth() - (Distance.calcYDistance(after, before)));
+                        double dist = Distance.calcYDistance(after, before);
+                        if(dist > 4) {
+                            entity.setHealth(entity.getHealth() - dist);
+                        }
                     }
                 }
             }
