@@ -416,7 +416,7 @@ public class GameRoll implements Runnable {
             Move move = entity.getMove();
             int damage = 1;
             for(GameObject object : getObjects()) {
-                if(object.getMove().getX() != move.getX() && object.getMove().getY() >= move.getY() && object.getMove().getZ() != move.getZ()){
+                if((object.getMove().getX() != move.getX() && object.getMove().getZ() != move.getZ()) || object.getMove().getY() >= move.getY()){
                     continue;
                 }
                 for (float y = move.getY();object.getMove().getY() != y;y --){
