@@ -232,6 +232,7 @@ public class GameRoll implements Runnable {
                                 tickFluid();
                                 tickDivine();
                                 tickObject();
+                                tickFall();
                                 detectDeath();
                                 if (!alreadySetAutoFight) {
                                     System.out.println("是否要开启自动战斗？");
@@ -407,6 +408,22 @@ public class GameRoll implements Runnable {
     public void tickObject(){
         for(GameObject object : getObjects()){
             object.objectTick();
+        }
+    }
+
+    public void tickFall(){
+        for(Entity entity : getEntities()){
+            Move move = entity.getMove();
+            int damage = 1;
+            for(GameObject object : getObjects()) {
+                if(object.getMove().getX() != move.getX() && object.getMove().getZ() != move.getZ()){
+                    return;
+                }
+                for (float y = move.getY();object.getMove().getY() != y;y --){
+                    damage *= 3;
+                }
+            }
+            entity.setHealth(entity.getHealth() - damage);
         }
     }
 }

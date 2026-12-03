@@ -20,7 +20,7 @@ public class Skills {
             float entityX = entity.getMove().getX();
             float entityY = entity.getMove().getY();
             float entityZ = entity.getMove().getZ();
-            double distance = Math.sqrt(Math.pow((entityX - x),2) + Math.pow((entityY - y),2) + Math.pow((entityZ - z),2));
+            double distance = Distance.calcDistance(x,y,z,entityX,entityY,entityZ);
             if(distance <= 15){
                 int damage = calcDamage(distance,entity);
                 magic(entity, damage);
