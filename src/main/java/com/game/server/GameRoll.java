@@ -373,7 +373,7 @@ public class GameRoll implements Runnable {
             if(!entity.isOnObject()){
                 if(entity.getMove() != null) {
                     Move move = entity.getMove();
-                    entity.recordStartFallHeight(move.getY());
+                    entity.recordStartFallHeightWithCanRecord(move.getY());
                     entity.setCanRecord(false);
                     move.setY(move.getY() - 0.5f);
                 }
@@ -392,9 +392,7 @@ public class GameRoll implements Runnable {
                 if(dist > 4) {
                     entity.setHealth(entity.getHealth() - dist);
                 }
-                if(entity.isCanRecord()) {
-                    entity.recordStartFallHeight(after);
-                }
+                entity.recordStartFallHeight(after);
             }
         }
     }
