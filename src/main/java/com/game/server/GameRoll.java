@@ -393,7 +393,7 @@ public class GameRoll implements Runnable {
                     entity.setHealth(entity.getHealth() - dist);
                 }
                 if(entity.isCanRecord()) {
-                    entity.recordStartFallHeight(0.0f);
+                    entity.recordStartFallHeight(after);
                 }
             }
         }
