@@ -8,10 +8,10 @@ import com.game.entity.func.Direction;
 import com.game.entity.func.Move;
 import com.game.entity.object.GameObject;
 import com.game.entity.object.bomb.Bomb;
-import com.game.item.CommandRunner;
-import com.game.item.Item;
+import com.game.item.*;
 import com.game.item.divine.Divine;
 import com.game.item.entity.CommandRunnerEntity;
+import com.game.item.entity.InterpreterEntity;
 import com.game.item.equipment.Equipable;
 import com.game.server.GameRoll;
 import org.slf4j.Logger;
@@ -208,6 +208,28 @@ public class Command {
                     }
                 }
             }
+            case "get_interpreter" -> GameRoll.addItem(new Interpreter("interpreter",new InterpreterEntity("interpreter")));
+            case "interpret" -> {
+                String id = args.get(0);
+                String target = args.get(1);
+                for(Item item : GameRoll.getItems()){
+                    if(item.name != null && item.name.equals(id) && item instanceof Interpreter interpreter){
+                        if(target.equals("true") || target.equals("false")) {
+                            ((InterpreterEntity)interpreter.getItemEntity()).interpret(Boolean.parseBoolean(target));
+                        } else{
+                            for(Item item1 : GameRoll.getItems()){
+                                if(item1.name != null && item1.name.equals(target)){
+                                    if(item1 instanceof Coke coke) {
+                                        ((InterpreterEntity)interpreter.getItemEntity()).interpret(coke);
+                                        return;
+                                    }
+                                }
+                            }
+                            ((InterpreterEntity)interpreter.getItemEntity()).interpret(null);
+                        }
+                    }
+                }
+            }
             case "test" -> {
                 String testId = args.get(0);
                 switch (testId) {
@@ -244,9 +266,11 @@ public class Command {
                         String itemType = args.get(1);
                         String itemName = args.get(2);
                         boolean shouldAdd = Boolean.parseBoolean(args.get(3));
-                        Item item = Item.create(Item.ItemType.valueOf(itemType), itemName);
+                        boolean isFood = Boolean.parseBoolean(args.get(4));
+                        Item item = Item.create(isFood ? Food.FoodType.valueOf(itemType) : Item.ItemType.valueOf(itemType), itemName);
+                        Food food = Item.tryConvertToFood(item);
                         if (shouldAdd) {
-                            GameRoll.getItems().add(item);
+                            GameRoll.getItems().add(isFood ? food : item);
                         } else {
                             LOGGER.warn("{}未被添加至物品列表", itemName);
                         }

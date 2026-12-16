@@ -25,12 +25,24 @@ public abstract class Item {
         return name;
     }
 
-    public static Item create(ItemType type, String name) {
-        return switch (type){
-            case ARMOR -> new Armor(name,5.0,2.0);
-            case NULL -> new NullItem(name);
-            default -> new Armor("物品创建失败",0.0,0.0);
-        };
+    public static <T> Item create(T type, String name) {
+        if(type instanceof Food.FoodType){
+            return Food.create((Food.FoodType) type,name);
+        } else if (type instanceof ItemType itemType) {
+            return switch (itemType){
+                case ARMOR -> new Armor(name,5.0,2.0);
+                case NULL -> new NullItem(name);
+                default -> new Armor("物品创建失败",0.0,0.0);
+            };
+        }
+        return create(ItemType.OTHER,name);
+    }
+
+    public static Food tryConvertToFood(Item item){
+        try{
+            return (Food)item;
+        } catch (Exception _) {}
+        return null;
     }
 
     public static void remove(Item item) {

@@ -32,4 +32,14 @@ public class MainTest {
         GameRoll.getItems().add(new DeerBowlDamageMachine("deer_bowl_machine",new DeerBowlDamageMachineEntity("test")));
         gameRoll.tickDivine();
     }
+
+    @Test
+    public void testInterpreter(){
+        Command command = new Command();
+        command.handlePreCommand("test create_item COKE coke true true]");
+        command.handlePreCommand("get_interpreter]");
+        command.handlePreCommand("interpret interpreter coke]");
+        command.handlePreCommand("interpret interpreter blah]");
+        command.handlePreCommand("interpret interpreter true]");
+    }
 }
