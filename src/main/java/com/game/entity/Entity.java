@@ -44,7 +44,7 @@ public abstract class Entity implements CanAttack {
     private static final BabyGrower BABY_GROWER = new BabyGrower();
     private Place place;
     private int index;
-    private float fallHeight = getMove().getY();
+    private float fallHeight;
     private boolean canRecord;
 
     public int getIndex() {
