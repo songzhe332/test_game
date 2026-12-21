@@ -1,10 +1,11 @@
 package com.game.entity;
 
+import com.game.entity.place.GrassLandLiker;
 import com.game.item.Food;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class Mouse extends Eater {
+public class Mouse extends Eater implements GrassLandLiker {
     private static final Logger LOGGER = LoggerFactory.getLogger(Mouse.class);
 
     public Mouse(double health, String id) {

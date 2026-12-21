@@ -1,6 +1,7 @@
 package com.game.util;
 
 import com.game.entity.Entity;
+import com.game.entity.place.InLavaLiker;
 import com.game.func.Crit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,7 +19,7 @@ public class RandomPool {
     private static final Logger logger = LoggerFactory.getLogger(RandomPool.class);
     private static final int RANDOM_NUM = RandomUtil.getRandInt(LOWEST, MAXIMUM);
 
-    public static class RandomEntity extends Entity {
+    public static class RandomEntity extends Entity implements InLavaLiker {
         public RandomEntity(double health, String id) {
             super(7, Entity.EntityType.values()[RANDOM_NUM], health, id);
         }

@@ -1,11 +1,12 @@
 package com.game.entity;
 
+import com.game.entity.place.GrassLandLiker;
 import com.game.item.Food;
 import com.game.item.equipment.Equipment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class Man extends Eater implements CanEquipArmor{
+public class Man extends Eater implements CanEquipArmor, GrassLandLiker {
     private static final Logger LOGGER = LoggerFactory.getLogger(Man.class);
 
     public Man(double health, String id) {

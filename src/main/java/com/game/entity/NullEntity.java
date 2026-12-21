@@ -1,9 +1,10 @@
 package com.game.entity;
 
+import com.game.entity.place.InLavaLiker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class NullEntity extends Entity {
+public class NullEntity extends Entity implements InLavaLiker {
     private static final Logger LOGGER = LoggerFactory.getLogger(NullEntity.class);
 
     public NullEntity(double health, String id) {

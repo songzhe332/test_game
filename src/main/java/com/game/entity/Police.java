@@ -1,12 +1,13 @@
 package com.game.entity;
 
+import com.game.entity.place.GrassLandLiker;
 import com.game.item.equipment.Equipment;
 import com.toolkit.util.ColorUtil;
 import com.toolkit.util.MathUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class Police extends Entity implements CanEquipArmor{
+public class Police extends Entity implements CanEquipArmor, GrassLandLiker {
     private static final Logger LOGGER = LoggerFactory.getLogger(Police.class);
 
     public Police(double health, String id) {

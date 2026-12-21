@@ -3,10 +3,11 @@ package com.game.entity.baby;
 import com.game.entity.Eater;
 import com.game.entity.Entity;
 import com.game.entity.baby.BabyGrower.State;
+import com.game.entity.place.GrassLandLiker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class Baby extends Eater {
+public class Baby extends Eater implements GrassLandLiker {
     private BabyGrower grower;
     private static final Logger LOGGER = LoggerFactory.getLogger(Baby.class);
     private State state = State.BABY;

@@ -52,9 +52,9 @@ public class GameRoll implements Runnable {
     private boolean isPlayerControl;
     private final Archive archive = new Archive();
 
-    public static void addEntity(int index, Entity entity) {
+    public static void addEntity(Entity entity) {
         try {
-            ENTITY_LIST.add(index, entity);
+            ENTITY_LIST.add(entity);
         } catch (Exception e) {
             LOGGER.error("实体列表扩充失败：", e);
             ENTITY_LIST.add(ENTITY_LIST.size(), null);
@@ -189,7 +189,11 @@ public class GameRoll implements Runnable {
         try {
             Runnable createEntityRunnable = () -> {
                 new Entities().summon();
-                BABY_LIST.add((Baby) Entities.baby);
+                getEntities().forEach((entity) -> {
+                    if(entity instanceof Baby baby){
+                        BABY_LIST.add(baby);
+                    }
+                });
                 try {
                     Runnable rollRunnable = () -> {
                         LOGGER.info("回合线程内实体列表目前为{},大小为{}", ENTITY_LIST, ENTITY_LIST.size());

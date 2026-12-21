@@ -1,10 +1,11 @@
 package com.game.entity;
 
+import com.game.entity.place.SeaLiker;
 import com.game.item.Food;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class KFCEntity extends Eater {
+public class KFCEntity extends Eater implements SeaLiker {
     private static final Logger LOGGER = LoggerFactory.getLogger(KFCEntity.class);
 
     public KFCEntity(double health, String id) {

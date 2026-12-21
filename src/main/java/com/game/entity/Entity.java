@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory;
 import java.util.*;
 
 @SuppressWarnings("unused")
-public abstract class Entity implements CanAttack {
+public abstract class Entity implements CanAttack,Cloneable {
     private double health;
     private double armor;
     private double armorRate;
@@ -47,6 +47,7 @@ public abstract class Entity implements CanAttack {
     private float fallHeight;
     private boolean canRecord;
     private final List<Property> properties = new ArrayList<>();
+    private boolean hasDefaultProperty = false;
 
     public int getIndex() {
         return index;
@@ -83,16 +84,6 @@ public abstract class Entity implements CanAttack {
         setId(id);
         setHealth(health);
         setMove(new Move(0,0,0));
-        properties.add(new Property("hp",health,this));
-        if(this instanceof CanEquipArmor) {
-            properties.add(new Property("armor", armor, this));
-            properties.add(new Property("armor rate", armorRate, this));
-        } else if (this instanceof LootEntity) {
-            Item lootInLoot = getLoot();
-            GameRoll.getItems().add(lootInLoot);
-            properties.add(new Property("loots",lootInLoot,this));
-        }
-        logSummonInfo(this);
         ExceptionUtils.nullPointerExceptionTrigger(type);
     }
 
@@ -338,7 +329,8 @@ public abstract class Entity implements CanAttack {
     }
 
     public void add(){
-        GameRoll.addEntity(getIndex(),this);
+        logSummonInfo(this);
+        GameRoll.addEntity(this);
     }
 
     public void move(Direction.Directions directions, String id) {
@@ -379,5 +371,49 @@ public abstract class Entity implements CanAttack {
 
     public List<Property> getProperties() {
         return properties;
+    }
+
+    public Entity addProperty(Property property){
+        if(!hasDefaultProperty){
+            withDefaultProperty();
+        }
+        properties.add(property);
+        return this;
+    }
+
+    public Entity withDefaultProperty(){
+        properties.add(new Property("hp",health,this));
+        if(this instanceof CanEquipArmor) {
+            properties.add(new Property("armor", armor, this));
+            properties.add(new Property("armor rate", armorRate, this));
+        } else if (this instanceof LootEntity lootEntity) {
+            lootEntity.setupLoot(properties);
+        }
+        hasDefaultProperty = true;
+        return this;
+    }
+
+    public static BabyGrower getBabyGrower() {
+        return BABY_GROWER;
+    }
+
+    public Entity copy(){
+        Entity newEntity = null;
+        try{
+            newEntity = (Entity) clone();
+        } catch (CloneNotSupportedException e) {
+            LOGGER.error("拷贝实体失败：",e);
+        }
+        return newEntity;
+    }
+
+    public Entity save(){
+        copy().add();
+        return this;
+    }
+
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        return super.clone();
     }
 }

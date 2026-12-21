@@ -10,7 +10,7 @@ public class Flaw extends Main {
     public void flaw() {
         for (int i = 0; i < 100; i++) {
             Entity nullEntity = NullEntity.summon(Entity.EntityType.NULL, 20, "flaw entity");
-            GameRoll.addEntity(GameRoll.getEntities().size(), nullEntity);
+            GameRoll.addEntity(nullEntity);
         }
     }
 }
