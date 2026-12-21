@@ -21,6 +21,7 @@ import com.game.item.Item;
 import com.game.item.divine.Divine;
 import com.game.item.entity.DivineEntity;
 import com.game.server.runnable.CreateEntityRunnable;
+import com.game.server.runnable.RollRunnable;
 import com.game.skill.Distance;
 import com.game.util.RandomUtil;
 import io.netty.channel.ChannelHandlerContext;
@@ -192,6 +193,13 @@ public class GameRoll implements Runnable {
             createEntityThread.start();
         } catch (Exception e) {
             LOGGER.error("实体生成线程出现异常", e);
+        }
+        try {
+            Runnable rollRunnable = new RollRunnable();
+            Thread rollThread = new Thread(rollRunnable,"Roll Thread");
+            rollThread.start();
+        } catch (Exception e) {
+            LOGGER.error("回合线程发生如下异常：", e);
         }
     }
 

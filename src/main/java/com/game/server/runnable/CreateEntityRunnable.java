@@ -16,12 +16,5 @@ public class CreateEntityRunnable extends GameRoll implements Runnable{
                 getBabyList().add(baby);
             }
         });
-        try {
-            Runnable rollRunnable = new RollRunnable();
-            Thread rollThread = new Thread(rollRunnable,"Roll Thread");
-            rollThread.start();
-        } catch (Exception e) {
-            LOGGER.error("回合线程发生如下异常：", e);
-        }
     }
 }
