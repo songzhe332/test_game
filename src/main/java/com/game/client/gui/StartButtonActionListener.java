@@ -1,6 +1,5 @@
 package com.game.client.gui;
 
-import com.game.Main;
 import com.game.server.GameRoll;
 
 import javax.swing.*;

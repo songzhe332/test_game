@@ -3,7 +3,6 @@ package com.game.entity.poster;
 import com.game.entity.Entity;
 import com.game.entity.place.SeaLiker;
 import com.game.server.GameRoll;
-import com.game.server.Server;
 
 public class PacketPoster extends Entity implements Postable, SeaLiker {
 

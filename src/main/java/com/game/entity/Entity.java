@@ -411,9 +411,4 @@ public abstract class Entity implements CanAttack,Cloneable {
         copy().add();
         return this;
     }
-
-    @Override
-    protected Object clone() throws CloneNotSupportedException {
-        return super.clone();
-    }
 }

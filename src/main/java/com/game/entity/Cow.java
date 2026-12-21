@@ -20,9 +20,7 @@ public class Cow extends Eater implements GrassLandLiker {
         } else {
             LOGGER.warn("目标{}已死亡", target);
         }
-        doAttack(target, critValue, (t, c) -> {
-            selectFoodThenEat("apple", this);
-        });
+        doAttack(target, critValue, (t, c) -> selectFoodThenEat("apple", this));
     }
 
     @Override
