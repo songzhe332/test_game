@@ -20,6 +20,7 @@ import com.game.item.Food;
 import com.game.item.Item;
 import com.game.item.divine.Divine;
 import com.game.item.entity.DivineEntity;
+import com.game.server.runnable.CreateEntityRunnable;
 import com.game.skill.Distance;
 import com.game.util.RandomUtil;
 import io.netty.channel.ChannelHandlerContext;
@@ -29,7 +30,6 @@ import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Scanner;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 @SuppressWarnings("unused")
@@ -111,7 +111,7 @@ public class GameRoll implements Runnable {
      * 遍历实体列表检测是否死亡，
      * 如果是则添加进DIED_ENTITY_LIST列表中
      */
-    private void detectDeath() {
+    protected void detectDeath() {
         for (Entity entity : ENTITY_LIST) {
             if (entity != null && entity.getHealth() <= 0) {
                 entity.die();
@@ -132,7 +132,7 @@ public class GameRoll implements Runnable {
      * @param attacker 攻击者
      * @param target   攻击目标
      */
-    private void doFight(Entity attacker, Entity target) {
+    protected void doFight(Entity attacker, Entity target) {
         if (attacker == null || target == null) {
             LOGGER.warn("战斗实体不存在");
             return;
@@ -153,7 +153,7 @@ public class GameRoll implements Runnable {
         achievements.get("怪物猎人").tryAchieve(isPlayerControl);
     }
 
-    private void doAutoFight() {
+    protected void doAutoFight() {
         //不受玻璃影响
         for (int i = 0; i < ENTITY_LIST.size() - 1; i++) {
             Entity entity = ENTITY_LIST.get(i);
@@ -165,7 +165,7 @@ public class GameRoll implements Runnable {
         }
     }
 
-    private void tickBaby(CopyOnWriteArrayList<Baby> babyList) {
+    protected void tickBaby(CopyOnWriteArrayList<Baby> babyList) {
         for (Baby baby : babyList) {
             BabyGrower.State originState = baby.getState();
             baby.setState(baby.getGrower().nextState(baby.getState()));
@@ -187,110 +187,15 @@ public class GameRoll implements Runnable {
         Thread createItemThread = getCreateItemThread();
         createItemThread.start();
         try {
-            Runnable createEntityRunnable = () -> {
-                new Entities().summon();
-                getEntities().forEach((entity) -> {
-                    if(entity instanceof Baby baby){
-                        BABY_LIST.add(baby);
-                    }
-                });
-                try {
-                    Runnable rollRunnable = () -> {
-                        LOGGER.info("回合线程内实体列表目前为{},大小为{}", ENTITY_LIST, ENTITY_LIST.size());
-                        while (true) {
-                            try {
-                                isPlayerControl = false;
-                                if (rollCount >= 999) {
-                                    try {
-                                        throw new RuntimeException("达到回合上限");
-                                    } catch (Exception e) {
-                                        LOGGER.error(e.getMessage(), e);
-                                        System.exit(-1);
-                                    }
-                                }
-                                achievements.get("首战").tryAchieve(rollCount <= 1);
-                                LOGGER.info("---第{}轮---", rollCount);
-                                rollCount += 1;
-                                System.out.println("请输入预命令：");
-                                if(Config.isHeadlessMode() && !FIGHT.isAutoFight()) {
-                                    Scanner commandScanner = Config.INPUT_SCANNER;
-                                    String commandContent = commandScanner.nextLine();
-                                    COMMAND.handlePreCommand(commandContent + Command.COMMAND_END);
-                                }
-                                checkPlaceEffect();
-                                if ((rollCount % 2) == 0 && RandomUtil.getRandInt(0,5) == 0) {
-                                    tickBaby(BABY_LIST);
-                                }
-                                for (Baby baby : BABY_LIST) {
-                                    switch (baby.getState()) {
-                                        case BABY -> {
-                                        }
-                                        case YOUNG -> baby.setHealth(20);
-                                        case TEENAGER -> baby.setHealth(30);
-                                        case ADULT -> baby.setHealth(40);
-                                        case OLD -> baby.setHealth(5);
-                                        case UNKNOWN -> baby.die();//普通未知，会死亡
-                                        default -> baby.setHealth(Double.NaN);//完全未知
-                                    }
-                                }
-                                tickGravity();
-                                tickFluid();
-                                tickDivine();
-                                tickObject();
-                                tickFall();
-                                detectDeath();
-                                if (!alreadySetAutoFight) {
-                                    System.out.println("是否要开启自动战斗？");
-                                    FIGHT.setAutoFight(COMMAND.autoFightCommand());
-                                    alreadySetAutoFight = true;
-                                }
-                                if (!FIGHT.isAutoFight()) {
-                                    System.out.println("请选择要移动的实体");
-                                    try {
-                                        Entity chosen = COMMAND.chooseEntity();
-                                        COMMAND.scanMove(chosen, chosen.getId());
-                                    } catch (Exception e) {
-                                        LOGGER.warn("实体不存在", e);
-                                    }
-                                    System.out.println("请输入攻击者(输入exit退出)");
-                                    Entity attacker = COMMAND.chooseEntity();
-                                    isPlayerControl = attacker != null;
-
-                                    System.out.println("请输入攻击目标(输入exit退出)");
-                                    Entity target = COMMAND.chooseEntity();
-
-                                    doFight(attacker, target);
-                                } else {
-                                    doAutoFight();
-                                }
-                                LOGGER.info("目前实体列表为{}", GameRoll.getEntities());
-                                LOGGER.info("目前物品列表为{}", GameRoll.getItems());
-                                LOGGER.info("目前已死亡实体列表为{}", DIED_ENTITY_LIST);
-                                if(!Config.isHeadlessMode()){
-                                    break;
-                                }
-                                ITEM_LIST.forEach(item -> achievements.get("你爆装备啦！").tryAchieve(isPlayerControl && item.getType().equals(Item.ItemType.ARMOR)));
-                            } catch (Exception e) {
-                                LOGGER.error("循环出现异常", e);
-                            }
-                        }
-                    };
-                    Thread rollThread = new Thread(rollRunnable);
-                    rollThread.setName("Roll Thread");
-                    rollThread.start();
-                } catch (Exception e) {
-                    LOGGER.error("回合线程发生如下异常：", e);
-                }
-            };
-            Thread createEntityThread = new Thread(createEntityRunnable);
-            createEntityThread.setName("Entity Summon Thread");
+            Runnable createEntityRunnable = new CreateEntityRunnable();
+            Thread createEntityThread = new Thread(createEntityRunnable,"Entity Summon Thread");
             createEntityThread.start();
         } catch (Exception e) {
             LOGGER.error("实体生成线程出现异常", e);
         }
     }
 
-    private void checkPlaceEffect() {
+    protected void checkPlaceEffect() {
         for (Entity entity : ENTITY_LIST) {
             if (entity != null && entity.getPlace() != null) {
                 switch (entity.getPlace().getPlaceType()) {
@@ -432,5 +337,41 @@ public class GameRoll implements Runnable {
         for(GameObject object : getObjects()){
             object.objectTick();
         }
+    }
+
+    public static CopyOnWriteArrayList<Baby> getBabyList() {
+        return BABY_LIST;
+    }
+
+    public void setPlayerControl(boolean playerControl) {
+        isPlayerControl = playerControl;
+    }
+
+    public static int getRollCount() {
+        return rollCount;
+    }
+
+    public static void setRollCount(int rollCount) {
+        GameRoll.rollCount = rollCount;
+    }
+
+    public static Fight getFight() {
+        return FIGHT;
+    }
+
+    public boolean isAlreadySetAutoFight() {
+        return alreadySetAutoFight;
+    }
+
+    public void setAlreadySetAutoFight(boolean alreadySetAutoFight) {
+        this.alreadySetAutoFight = alreadySetAutoFight;
+    }
+
+    public boolean isPlayerControl() {
+        return isPlayerControl;
+    }
+
+    public static CopyOnWriteArrayList<Entity> getDiedEntities() {
+        return DIED_ENTITY_LIST;
     }
 }
