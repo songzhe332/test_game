@@ -37,28 +37,7 @@ public class RollRunnable extends GameRoll implements Runnable{
                     String commandContent = commandScanner.nextLine();
                     COMMAND.handlePreCommand(commandContent + Command.COMMAND_END);
                 }
-                checkPlaceEffect();
-                if ((getRollCount() % 2) == 0 && RandomUtil.getRandInt(0,5) == 0) {
-                    tickBaby(getBabyList());
-                }
-                for (Baby baby : getBabyList()) {
-                    switch (baby.getState()) {
-                        case BABY -> {
-                        }
-                        case YOUNG -> baby.setHealth(20);
-                        case TEENAGER -> baby.setHealth(30);
-                        case ADULT -> baby.setHealth(40);
-                        case OLD -> baby.setHealth(5);
-                        case UNKNOWN -> baby.die();//普通未知，会死亡
-                        default -> baby.setHealth(Double.NaN);//完全未知
-                    }
-                }
-                tickGravity();
-                tickFluid();
-                tickDivine();
-                tickObject();
-                tickFall();
-                detectDeath();
+                tick();
                 if (!isAlreadySetAutoFight()) {
                     System.out.println("是否要开启自动战斗？");
                     getFight().setAutoFight(COMMAND.autoFightCommand());
@@ -94,5 +73,30 @@ public class RollRunnable extends GameRoll implements Runnable{
                 LOGGER.error("循环出现异常", e);
             }
         }
+    }
+
+    public void tick(){
+        checkPlaceEffect();
+        if ((getRollCount() % 2) == 0 && RandomUtil.getRandInt(0,5) == 0) {
+            tickBaby(getBabyList());
+        }
+        for (Baby baby : getBabyList()) {
+            switch (baby.getState()) {
+                case BABY -> {
+                }
+                case YOUNG -> baby.setHealth(20);
+                case TEENAGER -> baby.setHealth(30);
+                case ADULT -> baby.setHealth(40);
+                case OLD -> baby.setHealth(5);
+                case UNKNOWN -> baby.die();//普通未知，会死亡
+                default -> baby.setHealth(Double.NaN);//完全未知
+            }
+        }
+        tickGravity();
+        tickFluid();
+        tickDivine();
+        tickObject();
+        tickFall();
+        detectDeath();
     }
 }
