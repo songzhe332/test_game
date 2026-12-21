@@ -6,7 +6,7 @@ import com.game.server.GameRoll;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class CreateItemRunnable extends GameRoll implements Runnable{
+public class CreateItemRunnable extends GameRoll{
     private static final Logger LOGGER = LoggerFactory.getLogger(CreateItemRunnable.class);
     @Override
     public void run() {

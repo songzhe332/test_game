@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.Scanner;
 
-public class RollRunnable extends GameRoll implements Runnable{
+public class RollRunnable extends GameRoll{
     private static final Logger LOGGER = LoggerFactory.getLogger(RollRunnable.class);
     @Override
     public void run() {

@@ -81,7 +81,9 @@ public class GameRoll implements Runnable {
     }
 
     public GameRoll() {
-        instance = this;
+        if(this.getClass() == GameRoll.class) {
+            instance = this;
+        }
     }
 
     @Override
