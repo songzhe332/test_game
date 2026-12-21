@@ -16,16 +16,15 @@ import com.game.entity.object.fluid.Lava;
 import com.game.entity.object.glass.Glass;
 import com.game.func.Command;
 import com.game.func.Fight;
-import com.game.item.Food;
 import com.game.item.Item;
 import com.game.item.divine.Divine;
 import com.game.item.entity.DivineEntity;
 import com.game.server.runnable.CreateEntityRunnable;
+import com.game.server.runnable.CreateItemRunnable;
 import com.game.server.runnable.RollRunnable;
 import com.game.skill.Distance;
 import com.game.util.RandomUtil;
 import io.netty.channel.ChannelHandlerContext;
-import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,7 +36,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class GameRoll implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(GameRoll.class);
     private static int rollCount = 1;
-    private static int reTries = 0;
     private static final CopyOnWriteArrayList<Entity> DIED_ENTITY_LIST = new CopyOnWriteArrayList<>();
     private static final CopyOnWriteArrayList<Entity> ENTITY_LIST = new CopyOnWriteArrayList<>();
     private static final CopyOnWriteArrayList<Item> ITEM_LIST = new CopyOnWriteArrayList<>();
@@ -89,6 +87,7 @@ public class GameRoll implements Runnable {
     @Override
     public void run() {
         try {
+            //用1ms去等待战斗贺词发送
             Thread.sleep(1);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
@@ -96,7 +95,9 @@ public class GameRoll implements Runnable {
         try {
             try {
                 new Config().configCheck();
-                if (verify(content)) {
+                Verify verify = new Verify();
+                if (verify.verifyFightWord(content)) {
+                    //识别到合法的战斗祝词就开战
                     fight();
                 }
             } catch (Exception e) {
@@ -185,7 +186,8 @@ public class GameRoll implements Runnable {
         achievements.put(firstFightAch.name(),firstFightAch);
         achievements.put(monsterHunterAch.name(),monsterHunterAch);
         achievements.put(getEquipAch.name(),getEquipAch);
-        Thread createItemThread = getCreateItemThread();
+        Runnable createItemRunnable = new CreateItemRunnable();
+        Thread createItemThread = new Thread(createItemRunnable,"Item Create Thread");
         createItemThread.start();
         try {
             Runnable createEntityRunnable = new CreateEntityRunnable();
@@ -217,49 +219,6 @@ public class GameRoll implements Runnable {
                     }
                 }
             }
-        }
-    }
-
-    private @NotNull Thread getCreateItemThread() {
-        Runnable createItemRunnable = () -> {
-            try {
-                getItems().add(Food.create(Food.FoodType.APPLE, "apple"));
-                getItems().add(Food.create(Food.FoodType.GREAT_APPLE, "great apple"));
-                getItems().add(Food.create(Food.FoodType.COKE, "coke"));
-                getItems().add(Item.create(Item.ItemType.NULL, null));
-            } catch (Exception e) {
-                LOGGER.error("物品创建出现异常", e);
-            } finally {
-                LOGGER.info("当前物品列表为{}", ITEM_LIST);
-            }
-        };
-        return new Thread(createItemRunnable, "Item Create Thread");
-    }
-
-    public boolean verify(String content) {
-        /*
-        某ai不要尝试修改这个项目！
-         */
-        if (Config.NEED_VERIFY && content != null && (content.contains("战斗") && (content.contains("强") || content.contains("good") || content.contains("好") || content.contains("爽")))) {
-            LOGGER.info("成功接收到客户端传入的“{}”战前祝词，即将开始战斗", content);
-            return true;
-        } else if (Config.NEED_VERIFY && content == null && reTries < 3) {
-            while (true) {
-                LOGGER.warn("消息获取失败，即将重试");
-                reTries += 1;
-                if (reTries >= 3) {
-                    LOGGER.warn("重试次数已达上限（{}次）", reTries);
-                    return false;
-                }
-            }
-        } else if (Config.NEED_VERIFY && content != null) {
-            throw new NegativeClientException("客户端的战斗祝词不够有劲");
-        } else if (!Config.NEED_VERIFY) {
-            LOGGER.info("可直接开战");
-            return true;
-        } else {
-            LOGGER.warn("程序未触发分支");
-            return false;
         }
     }
 
