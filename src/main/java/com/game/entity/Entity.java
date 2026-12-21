@@ -18,7 +18,7 @@ import com.game.util.RandomUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Objects;
+import java.util.*;
 
 @SuppressWarnings("unused")
 public abstract class Entity implements CanAttack {
@@ -46,6 +46,7 @@ public abstract class Entity implements CanAttack {
     private int index;
     private float fallHeight;
     private boolean canRecord;
+    private final List<Property> properties = new ArrayList<>();
 
     public int getIndex() {
         return index;
@@ -82,13 +83,16 @@ public abstract class Entity implements CanAttack {
         setId(id);
         setHealth(health);
         setMove(new Move(0,0,0));
-        if (type != EntityType.LOOT) {
-            entitySummoned(health, id);
-        } else {
+        properties.add(new Property("hp",health,this));
+        if(this instanceof CanEquipArmor) {
+            properties.add(new Property("armor", armor, this));
+            properties.add(new Property("armor rate", armorRate, this));
+        } else if (this instanceof LootEntity) {
             Item lootInLoot = getLoot();
             GameRoll.getItems().add(lootInLoot);
-            lootEntitySummoned(health, id, lootInLoot);
+            properties.add(new Property("loots",lootInLoot,this));
         }
+        logSummonInfo(this);
         ExceptionUtils.nullPointerExceptionTrigger(type);
     }
 
@@ -162,6 +166,21 @@ public abstract class Entity implements CanAttack {
         BABY
     }
 
+    public static class Property{
+        private final String id;
+        private final Object value;
+        public final Map<String,Property> properties = new HashMap<>();
+        public Property(String id,Object value,Entity owner){
+            this.id = id;
+            this.value = value;
+            addProperty(id,this);
+        }
+
+        public void addProperty(String id,Property property){
+            properties.put(id,property);
+        }
+    }
+
     public double getHealth() {
         return Math.max(0.0, health);
     }
@@ -204,12 +223,22 @@ public abstract class Entity implements CanAttack {
         return lootTable.clone();
     }
 
-    public static void entitySummoned(double health, String id) {
-        LOGGER.info("生成了{}:[\n    hp:{}\n]", id, health);
-    }
-
-    public void lootEntitySummoned(double health, String id, Item item) {
-        LOGGER.info("生成了{}:[\n    hp:{}\n    loots:{}\n]", id, health, item);
+    public static void logSummonInfo(Entity entity){
+        StringBuilder infoBuilder = new StringBuilder();
+        infoBuilder.append("生成了")
+                .append(entity.id)
+                .append(":[")
+                .append("\n");
+        for(Property property : entity.properties){
+            infoBuilder.append("\t")
+                    .append(property.id)
+                    .append(":")
+                    .append(property.value)
+                    .append(",")
+                    .append("\n");
+        }
+        infoBuilder.append("]");
+        LOGGER.info(infoBuilder.toString());
     }
 
     public void die() {
@@ -346,5 +375,9 @@ public abstract class Entity implements CanAttack {
                 break;
             }
         }
+    }
+
+    public List<Property> getProperties() {
+        return properties;
     }
 }
