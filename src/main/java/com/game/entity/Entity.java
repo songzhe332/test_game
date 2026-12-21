@@ -355,15 +355,15 @@ public abstract class Entity implements CanAttack,Cloneable {
         return canChangeId;
     }
 
-    public void tick() {
-        boolean needTick = true;
-        while (!this.isDead && needTick) {
+    public void preAttack() {
+        boolean needPreAttack = true;
+        while (!this.isDead && needPreAttack) {
             try {
                 attack(GameRoll.getEntities().get(RandomUtil.getRandInt(0, GameRoll.getEntities().size() - 1)), this.getCritValue());
                 LOGGER.info("{}完成了一次初始行动", id);
-                needTick = false;
+                needPreAttack = false;
             } catch (Exception e) {
-                LOGGER.error("实体tick异常", e);
+                LOGGER.error("实体初始行动异常", e);
                 break;
             }
         }

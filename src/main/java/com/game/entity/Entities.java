@@ -94,7 +94,7 @@ public class Entities {
         for (Entity entity : GameRoll.getEntities()) {
             if(entity.getLiteralCritValue() == 0) {
                 entity.setCritValue(10);
-                entity.tick();
+                entity.preAttack();
             }
 
             switch (entity) {
