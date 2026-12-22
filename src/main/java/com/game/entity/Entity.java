@@ -407,8 +407,7 @@ public abstract class Entity implements CanAttack,Cloneable {
         return newEntity;
     }
 
-    public Entity save(){
+    public void addCopy(){
         copy().add();
-        return this;
     }
 }

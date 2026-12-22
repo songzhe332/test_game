@@ -15,6 +15,8 @@ import com.game.util.RandomUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Collection;
+
 import static com.game.server.GameRoll.getEntities;
 
 public class Entities {
@@ -23,74 +25,67 @@ public class Entities {
             "cow",
             () -> new Cow(115,"cow")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static Entity MAN = register(
             "man",
             () -> new Man(150,"man")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity NULL_ENTITY = register(
             "bruce",
             () -> new NullEntity(150,"bruce")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity KFC_ENTITY = register(
             "kfc entity",
             () -> new KFCEntity(200,"kfc entity")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity MOUSE = register(
             "mouse",
             () -> new Mouse(25,"mouse")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity RANDOM_ENTITY = register(
             "[随机实体]" + RandomPool.RandomEntity.getRandType().toString(),
             () -> new RandomPool.RandomEntity(RandomUtil.getRandDouble(0, 1000),"[随机实体]" + RandomPool.RandomEntity.getRandType().toString())
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity DIVISION_ZERO_ENTITY = register(
             "jack",
             () -> new DivisionZeroEntity(20,"jack")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity CHINESE = register(
             "chinese",
             () -> new Chinese(100,"chinese")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity POSTER = register(
             "poster",
             () -> new PacketPoster(50,"poster")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity POLICE = register(
             "police",
             () -> new Police(100,"police")
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
     public static final Entity BABY = register(
             "john",
             () -> new Baby(Double.POSITIVE_INFINITY,"john",Entity.getBabyGrower())
     )
-            .withDefaultProperty()
-            .save();
+            .withDefaultProperty();
 
     public static Place grassLand = new Place(Places.GRASS_LAND);
     public static Place inLava = new Place(Places.IN_LAVA);
     public static Place sea = new Place(Places.SEA);
 
     public static void initEntity() {
+        Collection<Entity> entities = Registries.ENTITIES.registryMap.values();
+        for(Entity entity : entities){
+            entity.addCopy();
+        }
         for (Entity entity : GameRoll.getEntities()) {
             if(entity.getLiteralCritValue() == 0) {
                 entity.setCritValue(10);

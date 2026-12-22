@@ -115,7 +115,7 @@ public class GameRoll implements Runnable {
      * 遍历实体列表检测是否死亡，
      * 如果是则添加进DIED_ENTITY_LIST列表中
      */
-    protected void detectDeath() {
+    public void detectDeath() {
         for (Entity entity : ENTITY_LIST) {
             if (entity != null && entity.getHealth() <= 0) {
                 entity.die();
@@ -136,7 +136,7 @@ public class GameRoll implements Runnable {
      * @param attacker 攻击者
      * @param target   攻击目标
      */
-    protected void doFight(Entity attacker, Entity target) {
+    public void doFight(Entity attacker, Entity target) {
         if (attacker == null || target == null) {
             LOGGER.warn("战斗实体不存在");
             return;
@@ -157,7 +157,7 @@ public class GameRoll implements Runnable {
         achievements.get("怪物猎人").tryAchieve(isPlayerControl);
     }
 
-    protected void doAutoFight() {
+    public void doAutoFight() {
         //不受玻璃影响
         for (int i = 0; i < ENTITY_LIST.size() - 1; i++) {
             Entity entity = ENTITY_LIST.get(i);
@@ -169,7 +169,7 @@ public class GameRoll implements Runnable {
         }
     }
 
-    protected void tickBaby(CopyOnWriteArrayList<Baby> babyList) {
+    public void tickBaby(CopyOnWriteArrayList<Baby> babyList) {
         for (Baby baby : babyList) {
             BabyGrower.State originState = baby.getState();
             baby.setState(baby.getGrower().nextState(baby.getState()));
@@ -207,7 +207,7 @@ public class GameRoll implements Runnable {
         }
     }
 
-    protected void checkPlaceEffect() {
+    public void checkPlaceEffect() {
         for (Entity entity : ENTITY_LIST) {
             if (entity != null && entity.getPlace() != null) {
                 switch (entity.getPlace().getPlaceType()) {
