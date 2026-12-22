@@ -1,19 +1,17 @@
 package com.game.entity;
 
-import com.game.entity.baby.Baby;
 import com.game.entity.baby.BabyGrower;
 import com.game.entity.func.Direction;
 import com.game.entity.func.Move;
 import com.game.entity.object.GameObject;
-import com.game.entity.poster.PacketPoster;
 import com.game.func.CanAttack;
 import com.game.func.Crit;
 import com.game.func.ExceptionUtils;
 import com.game.item.Food;
 import com.game.item.Item;
 import com.game.place.Place;
+import com.game.registry.boot.Entities;
 import com.game.server.GameRoll;
-import com.game.util.RandomPool;
 import com.game.util.RandomUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,6 +46,8 @@ public abstract class Entity implements CanAttack,Cloneable {
     private boolean canRecord;
     private final List<Property> properties = new ArrayList<>();
     private boolean hasDefaultProperty = false;
+    private boolean copied = false;
+    private boolean shouldAdd = true;
 
     public int getIndex() {
         return index;
@@ -297,18 +297,42 @@ public abstract class Entity implements CanAttack,Cloneable {
     public static Entity summon(EntityType type, double health, String id) {
         try {
             return switch (type) {
-                case NULL -> new NullEntity(health, id);
-                case COW -> new Cow(health, id);
-                case MAN -> new Man(health, id);
-                case LOOT -> new LootEntity(health, id);
-                case KFC -> new KFCEntity(health, id);
-                case MOUSE -> new Mouse(health, id);
-                case RANDOM_ENTITY -> new RandomPool.RandomEntity(health, id);
-                case DIVISION_ZERO -> new DivisionZeroEntity(health, id);
-                case CHINESE -> new Chinese(health, id);
-                case POSTER -> new PacketPoster(health, id);
-                case POLICE -> new Police(health, id);
-                case BABY -> new Baby(health, id,BABY_GROWER);
+                case NULL -> Entities.NULL_ENTITY.copy()
+                        .health(health)
+                        .id(id);
+                case COW -> Entities.COW.copy()
+                        .health(health)
+                        .id(id);
+                case MAN -> Entities.MAN.copy()
+                        .health(health)
+                        .id(id);
+                case LOOT -> Entities.LOOT.copy()
+                        .health(health)
+                        .id(id);
+                case KFC -> Entities.KFC_ENTITY.copy()
+                        .health(health)
+                        .id(id);
+                case MOUSE -> Entities.MOUSE.copy()
+                        .health(health)
+                        .id(id);
+                case RANDOM_ENTITY -> Entities.RANDOM_ENTITY.copy()
+                        .health(health)
+                        .id(id);
+                case DIVISION_ZERO -> Entities.DIVISION_ZERO_ENTITY.copy()
+                        .health(health)
+                        .id(id);
+                case CHINESE -> Entities.CHINESE.copy()
+                        .health(health)
+                        .id(id);
+                case POSTER -> Entities.POSTER.copy()
+                        .health(health)
+                        .id(id);
+                case POLICE -> Entities.POLICE.copy()
+                        .health(health)
+                        .id(id);
+                case BABY -> Entities.BABY.copy()
+                        .health(health)
+                        .id(id);
                 default -> new Cow(health, "实体生成出错").setCanChangeId(false);
             };
         } catch (Exception e) {
@@ -329,6 +353,9 @@ public abstract class Entity implements CanAttack,Cloneable {
     }
 
     public void add(){
+        if(!copied){
+            throw new UnsupportedOperationException("添加实体前未经过拷贝");
+        }
         logSummonInfo(this);
         GameRoll.addEntity(this);
     }
@@ -398,6 +425,7 @@ public abstract class Entity implements CanAttack,Cloneable {
     }
 
     public Entity copy(){
+        copied = true;
         Entity newEntity = null;
         try{
             newEntity = (Entity) clone();
@@ -408,6 +436,23 @@ public abstract class Entity implements CanAttack,Cloneable {
     }
 
     public void addCopy(){
-        copy().add();
+        if(shouldAdd) {
+            copy().add();
+        }
+    }
+
+    public Entity health(double health){
+        setHealth(health);
+        return this;
+    }
+
+    public Entity id(String id){
+        setId(id);
+        return this;
+    }
+
+    public Entity noAdd(){
+        shouldAdd = false;
+        return this;
     }
 }

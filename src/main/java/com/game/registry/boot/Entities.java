@@ -1,5 +1,6 @@
-package com.game.entity;
+package com.game.registry.boot;
 
+import com.game.entity.*;
 import com.game.entity.baby.Baby;
 import com.game.entity.place.GrassLandLiker;
 import com.game.entity.place.InLavaLiker;
@@ -19,7 +20,7 @@ import java.util.Collection;
 
 import static com.game.server.GameRoll.getEntities;
 
-public class Entities {
+public class Entities implements Init{
     private static final Logger LOGGER = LoggerFactory.getLogger(Entities.class);
     public static final Entity COW = register(
             "cow",
@@ -77,12 +78,20 @@ public class Entities {
     )
             .withDefaultProperty();
 
+    public static final Entity LOOT = register(
+            "loot",
+            () -> new LootEntity(10,"loot")
+    )
+            .withDefaultProperty()
+            .noAdd();
+
     public static Place grassLand = new Place(Places.GRASS_LAND);
     public static Place inLava = new Place(Places.IN_LAVA);
     public static Place sea = new Place(Places.SEA);
 
-    public static void initEntity() {
-        Collection<Entity> entities = Registries.ENTITIES.registryMap.values();
+    @Override
+    public void init() {
+        Collection<Entity> entities = Registries.ENTITIES.getValues();
         for(Entity entity : entities){
             entity.addCopy();
         }
@@ -109,7 +118,7 @@ public class Entities {
 
     public void summon() {
         try {
-            initEntity();
+            init();
         } catch (Exception e) {
             LOGGER.error("生成实体及初始化时出现异常", e);
         }

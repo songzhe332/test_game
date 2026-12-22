@@ -1,5 +1,5 @@
 import com.game.archive.Archive;
-import com.game.entity.Entities;
+import com.game.registry.boot.Entities;
 import com.game.func.Command;
 import com.game.item.divine.DeerBowlDamageMachine;
 import com.game.item.entity.DeerBowlDamageMachineEntity;

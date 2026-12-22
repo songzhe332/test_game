@@ -3,8 +3,11 @@ package com.game.item;
 import com.game.func.ExceptionUtils;
 import com.game.item.equipment.Armor;
 import com.game.server.GameRoll;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-public abstract class Item {
+public abstract class Item implements Cloneable{
+    public static final Logger LOGGER = LoggerFactory.getLogger(Item.class);
     public final String name;
     private final ItemType type;
 
@@ -51,5 +54,20 @@ public abstract class Item {
 
     public ItemType getType() {
         return type;
+    }
+
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+
+    public Item copy(){
+        Item newItem = null;
+        try{
+            newItem = (Item) clone();
+        } catch (CloneNotSupportedException e) {
+            LOGGER.error("拷贝物品失败：",e);
+        }
+        return newItem;
     }
 }

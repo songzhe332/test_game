@@ -2,7 +2,7 @@ package com.game.func;
 
 import com.game.archive.Archive;
 import com.game.client.Config;
-import com.game.entity.Entities;
+import com.game.registry.boot.Entities;
 import com.game.entity.Entity;
 import com.game.entity.func.Direction;
 import com.game.entity.func.Move;

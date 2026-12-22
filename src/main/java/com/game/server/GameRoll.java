@@ -3,7 +3,7 @@ package com.game.server;
 import com.game.achievement.Achievement;
 import com.game.archive.Archive;
 import com.game.client.Config;
-import com.game.entity.Entities;
+import com.game.registry.boot.Entities;
 import com.game.entity.Entity;
 import com.game.entity.baby.Baby;
 import com.game.entity.baby.BabyGrower;

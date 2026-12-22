@@ -1,6 +1,6 @@
 package com.game.item.entity;
 
-import com.game.entity.Entities;
+import com.game.registry.boot.Entities;
 import com.game.entity.Entity;
 import com.game.server.GameRoll;
 import com.game.util.RandomUtil;
